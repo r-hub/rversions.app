@@ -27,10 +27,11 @@ jobs:
           docker compose build
           npm install
           docker compose up -d
-          sleep 10
-          docker compose ps || true
-          docker compose logs rversions || true
-          curl -v --retry 10 --retry-all-errors --retry-delay 2 \
-            http://localhost:3000/rversions/resolve/next/win
+          # The server only starts listening after it filled the empty
+          # cache from the upstream servers, which can take minutes.
+          curl -sS --retry 60 --retry-all-errors --retry-delay 10 \
+            http://localhost:3000/rversions/resolve/next/win ||
+            (docker compose ps; docker compose logs rversions; exit 1)
+          docker compose logs rversions
           npm test
           docker compose down
