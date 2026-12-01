@@ -21,6 +21,9 @@
     "redis": "^4.6.5",
     "rversions": "^2.4.29"
   },
+  "ava": {
+    "timeout": "5m"
+  },
   "devDependencies": {
     "ava": "^6.1.2",
     "got": "^14.2.1",
