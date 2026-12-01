@@ -25,11 +25,12 @@ jobs:
           node-version: ${{ matrix.node-version }}
       - run: |
           docker compose build
-          docker compose up -d
           npm install
+          docker compose up -d
           sleep 10
           docker compose ps || true
           docker compose logs rversions || true
-          curl -v http://localhost:3000/rversions/resolve/next/win
+          curl -v --retry 10 --retry-all-errors --retry-delay 2 \
+            http://localhost:3000/rversions/resolve/next/win
           npm test
           docker compose down
